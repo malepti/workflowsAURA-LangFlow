@@ -62,11 +62,30 @@ export default function AppHeader(): JSX.Element {
         <Button
           unstyled
           onClick={() => navigate("/")}
-          className="mr-1 flex h-8 w-8 items-center"
-          data-testid="icon-ChevronLeft"
-          aria-label={t("header.home")}
+          className="mr-1 flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-muted/80 transition-colors cursor-pointer"
+          data-testid="icon-AuraWorkflowsHome"
+          aria-label="AuraAI Workflows"
         >
-          <LangflowLogo className="h-5 w-5" aria-hidden="true" />
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-xs">
+            <svg
+              className="w-4 h-4 text-white"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="18" cy="5" r="3" fill="currentColor" fillOpacity="0.4" />
+              <circle cx="6" cy="12" r="3" fill="currentColor" fillOpacity="0.4" />
+              <circle cx="18" cy="19" r="3" fill="currentColor" fillOpacity="0.4" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+          </div>
+          <span className="font-bold text-sm tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-800 bg-clip-text text-transparent dark:from-indigo-400 dark:to-purple-300">
+            AuraAI Workflows
+          </span>
         </Button>
         <CustomOrgSelector />
       </div>

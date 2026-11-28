@@ -505,6 +505,24 @@ export function useAssistantChat(
               }));
               setCurrentStep(null);
               setIsProcessing(false);
+
+              try {
+                if (typeof window !== "undefined" && window.parent) {
+                  const inTok = event.data.usage?.prompt_tokens || 120;
+                  const outTok = event.data.usage?.completion_tokens || 280;
+                  const totalTok = inTok + outTok;
+                  const calculatedCredits = Math.max(0.05, parseFloat(((inTok * 0.0001) + (outTok * 0.0003)).toFixed(3)));
+                  window.parent.postMessage({
+                    type: "AURA_WORKFLOW_EXECUTION",
+                    action: "assistant_generation",
+                    model: model?.name || "AuraAI Assistant",
+                    credits: calculatedCredits,
+                    tokens: { in: inTok, out: outTok, total: totalTok },
+                    description: `AuraAI Assistant: ${model?.name || "workflowsAURA"} (${inTok} In, ${outTok} Out)`,
+                    timestamp: Date.now()
+                  }, "*");
+                }
+              } catch (_) {}
             },
             onError: (event) => {
               updateMessage(assistantMessageId, () => ({

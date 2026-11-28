@@ -1065,6 +1065,23 @@ const useFlowStore = create<FlowStoreType>((set, get) => ({
         ? { error: finalBuildInfo.error }
         : {}),
     });
+
+    if (!hasError && typeof window !== "undefined" && window.parent) {
+      try {
+        const nodeCount = get().nodes.length;
+        const creditsToDeduct = parseFloat(Math.min(1.0, Math.max(0.2, nodeCount * 0.05)).toFixed(2));
+        window.parent.postMessage({
+          type: "AURA_WORKFLOW_EXECUTION",
+          action: "run_flow",
+          flowId: currentFlow?.id,
+          flowName: currentFlow?.name || "workflowsAURA Graph",
+          nodesCount: nodeCount,
+          credits: creditsToDeduct,
+          description: `workflowsAURA Run • ${currentFlow?.name || "Custom Graph"} (${nodeCount} nodes)`,
+          timestamp: Date.now()
+        }, "*");
+      } catch (_) {}
+    }
   },
   getFlow: () => {
     return {

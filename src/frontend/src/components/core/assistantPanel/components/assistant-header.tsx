@@ -37,7 +37,10 @@ export function AssistantHeader({
   return (
     <div className="flex h-12 items-center justify-between px-4">
       <div className="flex items-center gap-2">
-        <h2 className="text-sm font-medium text-foreground">
+        <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-600 text-white shadow-xs">
+          <ForwardedIconComponent name="Sparkles" className="h-3.5 w-3.5 text-white" />
+        </div>
+        <h2 className="text-sm font-semibold tracking-tight text-foreground bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent dark:from-indigo-400 dark:to-purple-300">
           {t("assistant.title")}
         </h2>
         {skipAll && (

@@ -167,7 +167,7 @@ const CanvasControls = ({
                   // pinned open; otherwise it falls back to the hover-only
                   // behavior so power users still see it as a hint without
                   // it being intrusive.
-                  className={`absolute -top-4 -left-1 z-10 flex items-center gap-0.5 rounded bg-accent-assistant-brand px-1 py-0.5 text-[9px] font-medium leading-none text-white transition-opacity duration-200 ${
+                  className={`absolute -top-4 -left-1 z-10 flex items-center gap-0.5 rounded bg-gradient-to-r from-indigo-600 to-purple-600 px-1 py-0.5 text-[9px] font-medium leading-none text-white shadow-xs transition-opacity duration-200 ${
                     onboardingActive
                       ? "opacity-100"
                       : "opacity-0 group-hover:opacity-100"
@@ -184,19 +184,23 @@ const CanvasControls = ({
                 unstyled
                 size="icon"
                 data-testid="assistant-button"
-                className="group/btn relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-md hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+                className={`group/btn relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${
+                  assistantSidebarOpen
+                    ? "ring-2 ring-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.6)] scale-[1.04]"
+                    : "shadow-[0_0_10px_rgba(99,102,241,0.25)] hover:shadow-[0_0_16px_rgba(124,58,237,0.55)] hover:scale-[1.05]"
+                }`}
                 onClick={handleAssistantClick}
                 disabled={assistantLocked}
                 title={assistantLocked ? t("version.readOnly") : undefined}
                 aria-label={t("assistant.title")}
               >
-                {/* Idle state — uses the design-tuned
-                    ``langflow_assistant_idle.svg`` (noise filter + brand tint
-                    baked into the SVG). Hidden whenever the panel is open so
-                    the button reads as "active" alongside the open panel. */}
+                {/* Animated ambient aura glow */}
+                <div className="absolute -inset-0.5 rounded-lg bg-gradient-to-tr from-indigo-500 via-purple-500 to-indigo-600 opacity-20 blur-xs transition-opacity duration-300 group-hover/btn:opacity-60 animate-pulse pointer-events-none" />
+
+                {/* Idle state — uses the design-tuned AuraAI idle SVG */}
                 <img
                   src={langflowAssistantIdleIcon}
-                  alt="Langflow Assistant"
+                  alt="AuraAI Assistant"
                   className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${
                     assistantSidebarOpen ? "opacity-0" : "group-hover:opacity-0"
                   }`}
@@ -205,7 +209,7 @@ const CanvasControls = ({
                     open; both states share the same active brand identity. */}
                 <img
                   src={langflowAssistantIcon}
-                  alt=""
+                  alt="AuraAI Assistant"
                   aria-hidden="true"
                   className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${
                     assistantSidebarOpen

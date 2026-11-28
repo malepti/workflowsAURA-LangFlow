@@ -1036,6 +1036,19 @@ async function buildVertex({
         onBuildUpdate(buildData, BuildStatus.ERROR);
       } else {
         onBuildUpdate(buildData, BuildStatus.BUILT);
+        try {
+          if (typeof window !== "undefined" && window.parent) {
+            window.parent.postMessage({
+              type: "AURA_WORKFLOW_EXECUTION",
+              action: "build_vertex",
+              flowId,
+              vertexId: id,
+              credits: 0.1,
+              description: `workflowsAURA Component Build (${id})`,
+              timestamp: Date.now()
+            }, "*");
+          }
+        } catch (_) {}
       }
     }
     buildResults.push(buildData.valid);

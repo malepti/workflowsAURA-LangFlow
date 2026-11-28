@@ -18,7 +18,7 @@ interface AssistantLoadingStateProps {
 
 // Flow-build steps that have no body content (no streaming code, no card).
 // For those, the bordered card looks like an "empty" loading box, so we swap
-// it for a minimal draw-on animation of the Langflow assistant glyph.
+// it for a minimal draw-on animation of the AuraAI assistant glyph.
 const FLOW_BUILD_ICON_STEPS = new Set([
   "searching_components",
   "generating_plan",
@@ -29,35 +29,23 @@ const FLOW_BUILD_ICON_STEPS = new Set([
   "flow_built",
 ]);
 
-// SVG `d` of the three wavy strokes that form the Langflow assistant glyph,
-// in a 16x16 viewBox. Three sub-paths separated by `M` (moveto).
-const LANGFLOW_ASSISTANT_PATH_D =
-  "M2.1665 11.3333H3.83317L7.1665 8H8.83317L12.1665 4.66667H13.8332M7.1665 13H8.83317L12.1665 9.66667H13.8332M2.1665 6.33333H3.83317L7.1665 3H8.83317";
+// SVG `d` of the AuraAI neural sparkle glyph, in a 16x16 viewBox.
+const AURA_ASSISTANT_PATH_D =
+  "M8 1.5C8 5 4.5 8 1.5 8C4.5 8 8 11 8 14.5C8 11 11.5 8 14.5 8C11.5 8 8 5 8 1.5ZM12.5 1.5C12.5 3 11 4.5 9.5 4.5C11 4.5 12.5 6 12.5 7.5C12.5 6 14 4.5 15.5 4.5C14 4.5 12.5 3 12.5 1.5Z";
 
 // Animation tuning constants.
-// Fallback path length used until `getTotalLength()` measures the real value
-// post-mount. Pre-measured for the current `d` to keep the first frame from
-// looking off; gets refined on the first render.
-const FALLBACK_PATH_LENGTH = 30;
+const FALLBACK_PATH_LENGTH = 45;
 // Duration of one full draw-fade cycle.
 const DRAW_DURATION_SECONDS = 2.4;
-// Keyframe percentages for the fill-up + hold + fade loop:
-//   start       — fully undrawn, invisible (let the gray base show through)
-//   fade-in     — pink stroke becomes visible while still undrawn
-//   filled      — stroke fully drawn over the gray base
-//   hold filled — pause so "complete" reads
-//   end         — fades out; offset resets to start invisibly on the next loop
 const KEYFRAME_FADE_IN_PERCENT = 8;
 const KEYFRAME_FILLED_PERCENT = 65;
 const KEYFRAME_HOLD_END_PERCENT = 85;
 
-function LangflowDrawingIcon({ size = 24 }: { size?: number }) {
+function AuraDrawingIcon({ size = 24 }: { size?: number }) {
   const pathRef = useRef<SVGPathElement>(null);
   const [length, setLength] = useState(FALLBACK_PATH_LENGTH);
 
   useEffect(() => {
-    // getTotalLength is a real SVGPathElement method but jsdom does not
-    // implement it (so unit tests would crash). Guard the call.
     if (
       pathRef.current &&
       typeof pathRef.current.getTotalLength === "function"
@@ -67,7 +55,7 @@ function LangflowDrawingIcon({ size = 24 }: { size?: number }) {
     }
   }, []);
 
-  const animationName = "langflow-assistant-fill";
+  const animationName = "aura-assistant-fill";
 
   return (
     <span
@@ -84,7 +72,7 @@ function LangflowDrawingIcon({ size = 24 }: { size?: number }) {
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
-          d={LANGFLOW_ASSISTANT_PATH_D}
+          d={AURA_ASSISTANT_PATH_D}
           stroke="currentColor"
           strokeOpacity="0.18"
           strokeWidth="1.11111"
@@ -94,7 +82,7 @@ function LangflowDrawingIcon({ size = 24 }: { size?: number }) {
         />
         <path
           ref={pathRef}
-          d={LANGFLOW_ASSISTANT_PATH_D}
+          d={AURA_ASSISTANT_PATH_D}
           stroke="hsl(var(--accent-assistant-brand))"
           strokeWidth="1.11111"
           strokeLinecap="round"
@@ -157,7 +145,7 @@ function AssistantLoadingStateComponent({
         data-testid="assistant-flow-loading-icon-mode"
         className="flex items-center gap-2 text-sm font-medium text-foreground"
       >
-        <LangflowDrawingIcon size={24} />
+        <AuraDrawingIcon size={24} />
         <span>{progress.message || "Working..."}</span>
       </div>
     );
@@ -173,7 +161,7 @@ function AssistantLoadingStateComponent({
         {isReady ? (
           <Check className="h-4 w-4 text-accent-emerald-foreground" />
         ) : (
-          <LangflowDrawingIcon size={24} />
+          <AuraDrawingIcon size={24} />
         )}
         <span
           className={
